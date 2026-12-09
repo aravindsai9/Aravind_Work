@@ -1,0 +1,30 @@
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class getapis {
+
+	
+	@GetMapping("auth/login")
+	public String login(@RequestParam String username) {
+		return "enter username:" + username;
+	}
+	
+
+@PostMapping("/auth/signup")
+public String signup(
+        @RequestParam("name") String name,
+        @RequestParam("emailid") String emailid,
+        @RequestParam("password") String password) {
+
+    return "Register details: "
+            + "Name = " + name
+            + ", Email = " + emailid
+            + ", Password = " + password;
+}
+
+				
+	
+	}
